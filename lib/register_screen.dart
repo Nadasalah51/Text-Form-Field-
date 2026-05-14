@@ -1,0 +1,141 @@
+import 'package:flutter/material.dart';
+import 'package:text_form_field/login_screen.dart';
+import 'package:text_form_field/widgets/inkwell_widget.dart';
+import 'package:text_form_field/widgets/text_form_field.dart';
+import 'package:text_form_field/widgets/validator.dart';
+
+class RegisterScreen extends StatefulWidget {
+  const RegisterScreen({super.key});
+  static const String routeName = 'RegisterScreen';
+
+  @override
+  State<RegisterScreen> createState() => _RegisterScreenState();
+}
+
+class _RegisterScreenState extends State<RegisterScreen> {
+  var email = TextEditingController();
+  var password = TextEditingController();
+  var fullName = TextEditingController();
+  var confirmPassword = TextEditingController();
+  var formKey = GlobalKey<FormState>();
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+        child: Form(
+          key: formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: 97),
+              Text(
+                'Register',
+                style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xff404147),
+                ),
+              ),
+              SizedBox(height: 53),
+              Text(
+                'UserName',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xff404147),
+                ),
+              ),
+              SizedBox(height: 5),
+              TextFormFieldWidget(
+                controller: fullName,
+                validator: Validator.validateName,
+                hintText: 'enter userName',
+              ),
+              SizedBox(height: 26),
+              Text(
+                'email',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xff404147),
+                ),
+              ),
+              SizedBox(height: 5),
+              TextFormFieldWidget(
+                controller: email,
+                validator: Validator.validateEmail,
+                hintText: 'enter email',
+              ),
+              SizedBox(height: 26),
+              Text(
+                'password',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xff404147),
+                ),
+              ),
+              SizedBox(height: 5),
+              TextFormFieldWidget(
+                controller: password,
+                validator: Validator.validatePassword,
+                hintText: 'password',
+                isPassword: true,
+                obscureText: true,
+              ),
+              SizedBox(height: 26),
+              Text(
+                'confirm password',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xff404147),
+                ),
+              ),
+              SizedBox(height: 5),
+              TextFormFieldWidget(
+                controller: confirmPassword,
+                validator: (text) {
+                  return Validator.validateConfirmPassword(text, password.text);
+                },
+                hintText: 'confirm password',
+                isPassword: true,
+                obscureText: true,
+              ),
+
+              SizedBox(height: 71),
+              MaterialButton(
+                onPressed: () {
+                  Navigator.pushReplacementNamed(
+                    context,
+                    LoginScreen.routeName,
+                  );
+                },
+                color: Colors.blueGrey,
+                minWidth: double.infinity,
+                height: 48,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadiusGeometry.circular(10),
+                ),
+                child: Text(
+                  'Next',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xffFFFFFF),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      floatingActionButton: InKWellWidget(
+        title: 'Already have an account? ',
+        subTitle: 'Login',
+        routePath: 'LoginScreen',
+      ),
+    );
+  }
+}
